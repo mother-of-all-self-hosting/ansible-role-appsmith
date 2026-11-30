@@ -57,7 +57,7 @@ provisioner:
         # Variables for Valkey
         valkey_uid: 1000
         valkey_gid: 1000
-        valkey_arch: amd64
+        valkey_architecture: amd64
 
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
