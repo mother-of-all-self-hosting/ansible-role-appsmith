@@ -18,6 +18,8 @@ appsmith_stacks_path: "{{ appsmith_base_path }}/stacks"
 # renovate: datasource=docker depName=appsmith/appsmith-ce
 appsmith_version: v2.4
 
+appsmith_architecture: amd64
+
 appsmith_uid: ""
 appsmith_gid: ""
 

@@ -1,4 +1,8 @@
-# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2023 Julian-Samuel Gebühr
+# SPDX-FileCopyrightText: 2023 MASH project contributors
+# SPDX-FileCopyrightText: 2023-2025 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 spatterlight
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -24,6 +28,13 @@
   with_items:
     - appsmith_uid
     - appsmith_gid
+
+- name: Fail if Appsmith architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ appsmith_architecture }}`) which is not currently supported.
+      This Appsmith role also does not support self-building yet, so it's not possible to make use of it.
+  when: "appsmith_architecture not in ['amd64', 'arm64']"
 
 - name: Fail if Appsmith logging level is invalid
   ansible.builtin.fail:
