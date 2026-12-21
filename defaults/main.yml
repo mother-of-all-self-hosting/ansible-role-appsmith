@@ -160,17 +160,6 @@ appsmith_http_header_permissions_policy: ""
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 appsmith_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if appsmith_hsts_preload_enabled else '' }}"
 
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `appsmith_http_header_permissions_policy`
-appsmith_floc_optout_enabled: true
-
 # Controls whether HTTP headers should be set which would prevent framing (embedding).
 appsmith_framing_prevention_enabled: true
 
