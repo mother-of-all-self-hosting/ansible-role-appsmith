@@ -99,7 +99,6 @@ appsmith_container_labels_traefik_additional_response_headers: "{{ appsmith_cont
 appsmith_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': appsmith_http_header_xss_protection} if appsmith_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': appsmith_http_header_content_type_options} if appsmith_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': appsmith_http_header_content_security_policy} if appsmith_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': appsmith_http_header_permissions_policy} if appsmith_http_header_permissions_policy else {})
@@ -141,14 +140,6 @@ appsmith_process_extra_arguments: "{{ appsmith_process_extra_arguments_auto + ap
 appsmith_process_extra_arguments_auto: []
 appsmith_process_extra_arguments_custom: []
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-appsmith_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 appsmith_http_header_content_type_options: nosniff
@@ -163,7 +154,7 @@ appsmith_http_header_content_security_policy: |-
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-appsmith_http_header_permissions_policy: "{{ 'interest-cohort=()' if appsmith_floc_optout_enabled else '' }}"
+appsmith_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
